@@ -114,24 +114,67 @@ package ARRAY;//package ARRAY;
 public class day3 {
     public static void main(String[] args) {
 
-        int num=11;
-        int count=0;
-        int rev=0;
-        int palindrome=num;
+        int n= 11;
 
-        while(num>0){
-            int digit=num%10;
-            count++;
-            rev=rev*10+digit;
-            num=num/10;
+        for(int i=2;i<n;i++){
 
+            boolean isPrime=true;
 
-        }
-        if(rev == palindrome ) {
-            System.out.println(" it  is ");
-        }
-       else{
-            System.out.println("not");
+            for(int j=2;j*j<=i;j++){
+                if(i% j==0){
+                    isPrime=false;
+                    break;
+
+                }
+            }
+            if(isPrime){
+                System.out.print(i+ " ");
+            }
+            System.out.println();
+
         }
     }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+//        int count=0;
+//        int rev=0;
+//        int palindrome=num;
+//
+//        while(num>0){
+//            int digit=num%10;
+//            count++;
+//            rev=rev*10+digit;
+//            num=num/10;
+//
+//
+//        }
+//        if(rev == palindrome ) {
+//            System.out.println(" it  is ");
+//        }
+//       else{
+//            System.out.println("not");
+//        }
+
