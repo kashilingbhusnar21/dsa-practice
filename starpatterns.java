@@ -9,7 +9,8 @@ public class starpatterns {
 //        pattern2(6);
         //pattern4(4);
         //pattern5(4);
-        pattern6(8);
+        //   pattern6(8);
+        pattern7(4);
     }
 
     static void pattern1(int n) {
@@ -61,7 +62,7 @@ public class starpatterns {
 //                System.out.print(" ");
 //            }
 
-            for (int col = 1; col <= n-row+1; col++) {
+            for (int col = 1; col <= n - row + 1; col++) {
                 System.out.print(col + " ");
             }
             System.out.println();
@@ -90,32 +91,75 @@ public class starpatterns {
 
         }
     }
-        static void pattern6(int n) {
 
-           for(int row=1;row<=n;row++){
+    static void pattern6(int n) {
 
-               //for sapce
-               for(int s =1;s<=row-1;s++){
-                   System.out.print(" ");
-               }
-               for(int col =1;col<=n-row+1;col++){
-                   System.out.print("* ");
-               }
-               System.out.println();
-           }
-           for(int row=1;row<=n;row++){
+        for (int row = 1; row <= n; row++) {
 
-               //for space
+            //for sapce
+            for (int s = 1; s <= row - 1; s++) {
+                System.out.print(" ");
+            }
+            for (int col = 1; col <= n - row + 1; col++) {
+                System.out.print("* ");
+            }
+            System.out.println();
+        }
+        for (int row = 1; row <= n; row++) {
 
-               for(int s= 1;s<=n-row;s++){
-                   System.out.print(" ");
-               }
-               for(int col=1;col<=row;col++){
-                   System.out.print("* ");
-               }
-               System.out.println();
-           }
+            //for space
+
+            for (int s = 1; s <= n - row; s++) {
+                System.out.print(" ");
+            }
+            for (int col = 1; col <= row; col++) {
+                System.out.print("* ");
+            }
+            System.out.println();
         }
     }
+
+    //      *
+//              * * *
+//              * * * * *
+//              * * * * * * *
+//              * * * * *
+//              * * *
+//              *
+    static void pattern7(int n) {
+
+        // ================= 1. TOP HALF (1 se n) =================
+        for (int row = 1; row <= n; row++) {
+
+            // Spaces ghat rahe hain: 3, 2, 1, 0
+            for (int s = 1; s <= n - row; s++) {
+                System.out.print("  "); // 2 spaces
+            }
+
+            // Stars odd badh rahe hain: 1, 3, 5, 7
+            for (int col = 1; col <= 2 * row - 1; col++) {
+                System.out.print("* ");
+            }
+
+            System.out.println();
+        }
+
+        // ================= 2. BOTTOM HALF (1 se n - 1) =================
+        for (int row = 1; row <= n - 1; row++) {
+
+            // Spaces badh rahe hain: 1, 2, 3
+            for (int s = 1; s <= row; s++) {
+                System.out.print("  "); // 2 spaces
+            }
+
+            // Stars odd ghat rahe hain: 5, 3, 1
+            for (int col = 1; col <= 2 * (n - row) - 1; col++) {
+                System.out.print("* ");
+            }
+
+            System.out.println();
+        }
+    }
+}
 
 
